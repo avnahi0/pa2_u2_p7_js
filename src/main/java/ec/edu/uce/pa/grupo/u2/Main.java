@@ -1,6 +1,7 @@
 package ec.edu.uce.pa.grupo.u2;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.application.PedidoService;
@@ -49,6 +50,21 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pedido no encontrado por número");
         }
+
+        // ================ READ - NATIVE QUERY =================
+
+        // Buscar por número
+        Optional<Pedido> pedidoNat = this.pedidoService.buscarPorNumeroNative("PED-0001");
+
+        if (pedidoNat.isPresent()) {
+            System.out.println("Pedido encontrado: " + pedidoNat.get());
+        } else {
+            System.out.println("Pedido no encontrado");
+        }
+
+        // Listar todos
+        List<Pedido> listPedidoNat = this.pedidoService.listarTodoNative();
+        listPedidoNat.forEach(System.out::println);
 
         return 0;
 

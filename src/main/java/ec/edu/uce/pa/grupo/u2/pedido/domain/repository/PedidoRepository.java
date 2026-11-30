@@ -20,6 +20,11 @@ public interface PedidoRepository {
     
     //READ POR ID
     public List<Pedido> readAll(Integer id);
+    
+    // ================= READ - NATIVE QUERY ================
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    public List<Pedido> readAllNative();
 
     //UPDATE
     public void update(Pedido pedido);
