@@ -28,13 +28,22 @@ public class PedidoService {
         return this.pedidoRepository.readByNumber(numero);
     }
 
-    // ================ READ - NATIVE QUERY =================
+    // READ - NATIVE QUERY
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.pedidoRepository.readByNumberNative(numero);
     }
 
     public List<Pedido> listarTodoNative() {
         return this.pedidoRepository.readAllNative();
+    }
+
+    // READ - NAMED QUERY
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pedidoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+        return this.pedidoRepository.readByProductNamed(producto);
     }
 
     public void actualizar(Pedido pedido) {
