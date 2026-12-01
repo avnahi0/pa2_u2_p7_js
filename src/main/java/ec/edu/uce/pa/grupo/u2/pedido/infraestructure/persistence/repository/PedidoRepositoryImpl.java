@@ -28,7 +28,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return Optional.ofNullable(pedido);
     }
 
-    // ================ READ - NATIVE QUERY =================
+    // READ - NATIVE QUERY
     @Override
     public Optional<Pedido> readByNumberNative(String numero) {
         Query myQuery = this.entityManager.createNativeQuery(
@@ -48,22 +48,12 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     }
 
     @Override
-    public void update(Pedido pedido) {
-        this.entityManager.merge(pedido);
-    }
-
-    @Override
-    public void delete(Integer id) {
-        Optional<Pedido> pedido = this.read(id);
-        pedido.ifPresent(this.entityManager::remove);
-    }
-
-    @Override
     public Optional<Pedido> readByNumber(String numero) {
-        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
+        TypedQuery<Pedido> query = this.entityManager
+                .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
         query.setParameter("numeroVariable", numero);
         Pedido pedido = null;
-        if(!query.getResultList().isEmpty()) {
+        if (!query.getResultList().isEmpty()) {
             pedido = query.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
@@ -74,12 +64,13 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return null;
     }
 
+    // READ - NAMED QUERY
     @Override
     public Optional<Pedido> readByNumberNamed(String numero) {
         TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
         miQuery.setParameter("numero", numero);
         Pedido pedido = null;
-        if(!miQuery.getResultList().isEmpty()) {
+        if (!miQuery.getResultList().isEmpty()) {
             pedido = miQuery.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
@@ -90,10 +81,46 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
         miQuery.setParameter("producto", producto);
         Pedido pedido = null;
-        if(!miQuery.getResultList().isEmpty()) {
+        if (!miQuery.getResultList().isEmpty()) {
             pedido = miQuery.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
+    }
+
+    // READ - NAMED NATIVE QUERY
+    @Override
+    public Optional<Pedido> readByNumberNamedNative(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNamedNative",
+                Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamedNative(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProductoNamedNative",
+                Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public void update(Pedido pedido) {
+        this.entityManager.merge(pedido);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        Optional<Pedido> pedido = this.read(id);
+        pedido.ifPresent(this.entityManager::remove);
     }
 
 }

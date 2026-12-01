@@ -1,7 +1,6 @@
 package ec.edu.uce.pa.grupo.u2;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.application.PedidoService;
@@ -28,33 +27,46 @@ public class Main implements QuarkusApplication {
 
         Pedido pedido = new Pedido();
         pedido.setProducto("Producto 1");
-        pedido.setPrecio(10.0);
+        pedido.setPrecio(100.0);
         pedido.setFecha(LocalDateTime.now());
         pedido.setNumero("NUM001");
+        pedido.setFecha(LocalDateTime.now());
 
         // READ NAMED QUERY
         pedidoService.guardar(pedido);
 
-        // buscarPorNumeroNamed
-        Optional<Pedido> pedidoPorNumero = pedidoService.buscarPorNumeroNamed("NUM001");
+        Optional<Pedido> pedido1 = this.pedidoService.buscarPorNumeroNamed("NUM001");
 
-        if (pedidoPorNumero.isPresent()) {
-            Pedido pedido1 = pedidoPorNumero.get();
+        if (pedido1.isPresent()) {
             System.out.println(
-                    "Pedido encontrado por número: " + pedido1.getNumero() + ", Producto: " + pedido1.getProducto());
+                    "Pedido encontrado por número: " + pedido1.get());
         } else {
             System.out.println("Pedido no encontrado por número");
         }
 
-        // buscarPorProductoNamed
-        Optional<Pedido> pedidoPorProducto = pedidoService.buscarPorProductoNamed("Producto 1");
-        if (pedidoPorProducto.isPresent()) {
-
-            Pedido pedido2 = pedidoPorProducto.get();
+        Optional<Pedido> pedido2 = this.pedidoService.buscarPorProductoNamed("Producto 1");
+        if (pedido2.isPresent()) {
             System.out.println(
-                    "Pedido encontrado por producto: " + pedido2.getProducto() + ", Precio: " + pedido2.getPrecio());
+                    "Pedido encontrado por producto: " + pedido2.get());
         } else {
             System.out.println("Pedido no encontrado por producto");
+        }
+
+        // READ NAMED NATIVE QUERY
+        Optional<Pedido> pedido3 = this.pedidoService.buscarPorNumeroNamedNative("NUM001");
+        if (pedido3.isPresent()) {
+            System.out.println(
+                    "Pedido encontrado por número (Named Native Query): " + pedido3.get());
+        } else {
+            System.out.println("Pedido no encontrado por número (Named Native Query)");
+        }   
+
+        Optional<Pedido> pedido4 = pedidoService.buscarPorProductoNamedNative("Producto 1");
+        if (pedido4.isPresent()) {
+            System.out.println(
+                    "Pedido encontrado por producto (Named Native Query): " + pedido4.get());
+        } else {
+            System.out.println("Pedido no encontrado por producto (Named Native Query)");
         }
 
         return 0;
