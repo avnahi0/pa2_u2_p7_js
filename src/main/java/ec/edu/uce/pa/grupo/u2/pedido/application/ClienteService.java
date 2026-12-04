@@ -1,5 +1,8 @@
 package ec.edu.uce.pa.grupo.u2.pedido.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.ClienteReporitory;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -10,15 +13,23 @@ import jakarta.transaction.Transactional;
 @Transactional
 public class ClienteService {
 
-    @Inject 
+    @Inject
     private ClienteReporitory clienteReporitory;
 
     public void guardar(Cliente cliente) {
         this.clienteReporitory.create(cliente);
     }
 
-    public void buscarPorId(Integer id) {
-        this.clienteReporitory.read(id);
+    public Optional<Cliente> buscarPorId(Integer id) {
+        return this.clienteReporitory.read(id);
+    }
+
+    public Optional<Cliente> buscarPorNumero(String numero) {
+        return this.clienteReporitory.readByNumber(numero);
+    }
+
+    public List<Cliente> listarTodos() {
+        return this.clienteReporitory.readAll();
     }
 
     public void actualizar(Cliente cliente) {

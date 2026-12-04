@@ -1,10 +1,14 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.DetallePedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class DetallePedidoImpl implements DetallePedidoRepository {
@@ -18,8 +22,9 @@ public class DetallePedidoImpl implements DetallePedidoRepository {
     }
 
     @Override
-    public DetallePedido read(Integer id) {
-        return this.entityManager.find(DetallePedido.class, id);
+    public Optional<DetallePedido> read(Integer id) {
+        DetallePedido detallePedido = this.entityManager.find(DetallePedido.class, id);
+        return Optional.ofNullable(detallePedido);
     }
 
     @Override
@@ -29,8 +34,24 @@ public class DetallePedidoImpl implements DetallePedidoRepository {
 
     @Override
     public void delete(Integer id) {
-        DetallePedido detallePedido = this.read(id);
-        this.entityManager.remove(detallePedido);
+        Optional<DetallePedido> detallePedido = this.read(id);
+        detallePedido.ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public Optional<DetallePedido> readByNumber(String numero) {
+        TypedQuery<DetallePedido> query = this.entityManager
+                .createQuery("SELECT d FROM DetallePedido d WHERE d.numero = :numeroVariable", DetallePedido.class);
+        query.setParameter("numeroVariable", numero);
+        List<DetallePedido> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<DetallePedido> readAll() {
+        TypedQuery<DetallePedido> query = this.entityManager
+                .createQuery("SELECT d FROM DetallePedido d", DetallePedido.class);
+        return query.getResultList();
     }
 
 }

@@ -24,6 +24,9 @@ public class Pago {
     @Column(name = "pago_monto")
     private Double monto;
 
+    @Column(name = "pago_numero")
+    private String numero;
+
     // GETTERS AND SETTERS
     public Integer getId() {
         return id;
@@ -47,6 +50,19 @@ public class Pago {
 
     public void setMonto(Double monto) {
         this.monto = monto;
+    }
+
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
+
+    @Override
+    public String toString() {
+        return "Pago [id=" + id + ", metodoPago=" + metodoPago + ", monto=" + monto + ", numero=" + numero + "]";
     }
 
 }
