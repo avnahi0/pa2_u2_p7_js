@@ -40,6 +40,14 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readAllNative();
     }
 
+    public Optional<DetallePedido> buscarPorNumeroNamed(String numero) {
+        return this.detallePedidoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<DetallePedido> buscarPorProductoNamed(String producto) {
+        return this.detallePedidoRepository.readByProductNamed(producto);
+    }
+
     public void actualizar(DetallePedido detallePedido) {
         this.detallePedidoRepository.update(detallePedido);
     }

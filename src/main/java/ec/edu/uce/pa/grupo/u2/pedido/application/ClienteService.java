@@ -40,6 +40,14 @@ public class ClienteService {
         return this.clienteReporitory.readAllNative();
     }
 
+    public Optional<Cliente> buscarPorNumeroNamed(String numero) {
+        return this.clienteReporitory.readByNumberNamed(numero);
+    }
+
+    public Optional<Cliente> buscarPorCorreoNamed(String correo) {
+        return this.clienteReporitory.readByEmailNamed(correo);
+    }
+
     public void actualizar(Cliente cliente) {
         this.clienteReporitory.update(cliente);
     }

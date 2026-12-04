@@ -251,6 +251,54 @@ public class Main implements QuarkusApplication {
                 () -> System.out.println("Producto no encontrado con Native Query"));
         this.productoService.listarTodoNative().forEach(System.out::println);
 
+        // ================ PEDIDO - NAMED QUERY =================
+        this.pedidoService.buscarPorNumeroNamed("PED-0001").ifPresentOrElse(
+                valor -> System.out.println("Pedido por número con Named Query: " + valor),
+                () -> System.out.println("Pedido no encontrado por número con Named Query"));
+        this.pedidoService.buscarPorProductoNamed("Laptop").ifPresentOrElse(
+                valor -> System.out.println("Pedido por producto con Named Query: " + valor),
+                () -> System.out.println("Pedido no encontrado por producto con Named Query"));
+
+        // ================ CLIENTE - NAMED QUERY =================
+        this.clienteService.buscarPorNumeroNamed("CLI-0001").ifPresentOrElse(
+                valor -> System.out.println("Cliente por número con Named Query: " + valor),
+                () -> System.out.println("Cliente no encontrado por número con Named Query"));
+        this.clienteService.buscarPorCorreoNamed("avn.ahi@gmail.com").ifPresentOrElse(
+                valor -> System.out.println("Cliente por correo con Named Query: " + valor),
+                () -> System.out.println("Cliente no encontrado por correo con Named Query"));
+
+        // ================ DETALLE PEDIDO - NAMED QUERY =================
+        this.detallePedidoService.buscarPorNumeroNamed("DET-0001").ifPresentOrElse(
+                valor -> System.out.println("DetallePedido por número con Named Query: " + valor),
+                () -> System.out.println("DetallePedido no encontrado por número con Named Query"));
+        this.detallePedidoService.buscarPorProductoNamed("Laptop").ifPresentOrElse(
+                valor -> System.out.println("DetallePedido por producto con Named Query: " + valor),
+                () -> System.out.println("DetallePedido no encontrado por producto con Named Query"));
+
+        // ================ ENVIO - NAMED QUERY =================
+        this.envioService.buscarPorNumeroNamed("ENV-0001").ifPresentOrElse(
+                valor -> System.out.println("Envio por número con Named Query: " + valor),
+                () -> System.out.println("Envio no encontrado por número con Named Query"));
+        this.envioService.buscarPorEstadoNamed("EN PROCESO").ifPresentOrElse(
+                valor -> System.out.println("Envio por estado con Named Query: " + valor),
+                () -> System.out.println("Envio no encontrado por estado con Named Query"));
+
+        // ================ PAGO - NAMED QUERY =================
+        this.pagoService.buscarPorNumeroNamed("PAG-0001").ifPresentOrElse(
+                valor -> System.out.println("Pago por número con Named Query: " + valor),
+                () -> System.out.println("Pago no encontrado por número con Named Query"));
+        this.pagoService.buscarPorMetodoPagoNamed("EFECTIVO").ifPresentOrElse(
+                valor -> System.out.println("Pago por método con Named Query: " + valor),
+                () -> System.out.println("Pago no encontrado por método con Named Query"));
+
+        // ================ PRODUCTO - NAMED QUERY =================
+        this.productoService.buscarPorNumeroNamed("PROD-0001").ifPresentOrElse(
+                valor -> System.out.println("Producto por número con Named Query: " + valor),
+                () -> System.out.println("Producto no encontrado por número con Named Query"));
+        this.productoService.buscarPorNombreNamed("Laptop").ifPresentOrElse(
+                valor -> System.out.println("Producto por nombre con Named Query: " + valor),
+                () -> System.out.println("Producto no encontrado por nombre con Named Query"));
+
         return 0;
 
     }

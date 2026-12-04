@@ -40,6 +40,14 @@ public class PagoService {
         return this.pagoRepository.readAllNative();
     }
 
+    public Optional<Pago> buscarPorNumeroNamed(String numero) {
+        return this.pagoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Pago> buscarPorMetodoPagoNamed(String metodoPago) {
+        return this.pagoRepository.readByPaymentMethodNamed(metodoPago);
+    }
+
     public void actualizar(Pago pago) {
         this.pagoRepository.update(pago);
     }

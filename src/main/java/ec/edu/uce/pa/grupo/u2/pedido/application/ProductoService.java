@@ -40,6 +40,14 @@ public class ProductoService {
         return this.productoRepository.readAllNative();
     }
 
+    public Optional<Producto> buscarPorNumeroNamed(String numero) {
+        return this.productoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Producto> buscarPorNombreNamed(String nombre) {
+        return this.productoRepository.readByNameNamed(nombre);
+    }
+
     public void actualizar(Producto producto) {
         this.productoRepository.update(producto);
     }

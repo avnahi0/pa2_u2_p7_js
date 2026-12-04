@@ -27,6 +27,11 @@ public interface PagoRepository {
     // READ ALL (NATIVE QUERY)
     public List<Pago> readAllNative();
 
+    // READ - NAMED QUERY
+    public Optional<Pago> readByNumberNamed(String numero);
+
+    public Optional<Pago> readByPaymentMethodNamed(String metodoPago);
+
     // UPDATE
     public void update(Pago pago);
 

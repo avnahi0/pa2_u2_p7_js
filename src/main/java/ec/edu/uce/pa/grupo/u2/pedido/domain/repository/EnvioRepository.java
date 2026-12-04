@@ -27,6 +27,11 @@ public interface EnvioRepository {
     // READ ALL (NATIVE QUERY)
     public List<Envio> readAllNative();
 
+    // READ - NAMED QUERY
+    public Optional<Envio> readByNumberNamed(String numero);
+
+    public Optional<Envio> readByStatusNamed(String estado);
+
     // UPDATE
     public void update(Envio envio);
 

@@ -70,4 +70,22 @@ public class DetallePedidoImpl implements DetallePedidoRepository {
         return query.getResultList();
     }
 
+    @Override
+    public Optional<DetallePedido> readByNumberNamed(String numero) {
+        TypedQuery<DetallePedido> query = this.entityManager.createNamedQuery(
+                "DetallePedido.buscarPorNumero", DetallePedido.class);
+        query.setParameter("numero", numero);
+        List<DetallePedido> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public Optional<DetallePedido> readByProductNamed(String producto) {
+        TypedQuery<DetallePedido> query = this.entityManager.createNamedQuery(
+                "DetallePedido.buscarPorProducto", DetallePedido.class);
+        query.setParameter("producto", producto);
+        List<DetallePedido> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
 }

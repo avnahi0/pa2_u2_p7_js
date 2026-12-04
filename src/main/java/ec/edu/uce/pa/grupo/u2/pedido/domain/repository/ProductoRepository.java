@@ -27,6 +27,11 @@ public interface ProductoRepository {
     // READ ALL (NATIVE QUERY)
     public List<Producto> readAllNative();
 
+    // READ - NAMED QUERY
+    public Optional<Producto> readByNumberNamed(String numero);
+
+    public Optional<Producto> readByNameNamed(String nombre);
+
     // UPDATE
     public void update(Producto producto);
 

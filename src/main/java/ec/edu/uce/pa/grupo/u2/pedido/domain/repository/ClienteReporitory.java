@@ -27,6 +27,11 @@ public interface ClienteReporitory {
     // READ ALL (NATIVE QUERY)
     public List<Cliente> readAllNative();
 
+    // READ - NAMED QUERY
+    public Optional<Cliente> readByNumberNamed(String numero);
+
+    public Optional<Cliente> readByEmailNamed(String correo);
+
     // UPDATE
     public void update(Cliente cliente);
 

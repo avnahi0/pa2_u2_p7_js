@@ -70,4 +70,20 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         return query.getResultList();
     }
 
+    @Override
+    public Optional<Envio> readByNumberNamed(String numero) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorNumero", Envio.class);
+        query.setParameter("numero", numero);
+        List<Envio> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public Optional<Envio> readByStatusNamed(String estado) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorEstado", Envio.class);
+        query.setParameter("estado", estado);
+        List<Envio> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
 }

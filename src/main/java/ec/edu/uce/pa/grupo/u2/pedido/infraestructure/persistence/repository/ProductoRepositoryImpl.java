@@ -70,4 +70,20 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         return query.getResultList();
     }
 
+    @Override
+    public Optional<Producto> readByNumberNamed(String numero) {
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorNumero", Producto.class);
+        query.setParameter("numero", numero);
+        List<Producto> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public Optional<Producto> readByNameNamed(String nombre) {
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        query.setParameter("nombre", nombre);
+        List<Producto> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
 }
