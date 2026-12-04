@@ -43,8 +43,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         TypedQuery<Pedido> query = this.entityManager
                 .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
         query.setParameter("numeroVariable", numero);
-        return Optional.ofNullable(query.getSingleResult());
-
+        List<Pedido> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
     }
 
     @Override
