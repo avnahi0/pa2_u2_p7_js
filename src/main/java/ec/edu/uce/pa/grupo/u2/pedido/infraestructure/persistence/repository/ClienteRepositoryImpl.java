@@ -86,4 +86,22 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
         return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
     }
 
+    @Override
+    public Optional<Cliente> readByNumberNamedNative(String numero) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery(
+                "Cliente.buscarPorNumeroNamedNative", Cliente.class);
+        query.setParameter("numero", numero);
+        List<Cliente> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public Optional<Cliente> readByEmailNamedNative(String correo) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery(
+                "Cliente.buscarPorCorreoNamedNative", Cliente.class);
+        query.setParameter("correo", correo);
+        List<Cliente> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
 }

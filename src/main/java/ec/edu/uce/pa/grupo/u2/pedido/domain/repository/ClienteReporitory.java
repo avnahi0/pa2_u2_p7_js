@@ -32,6 +32,11 @@ public interface ClienteReporitory {
 
     public Optional<Cliente> readByEmailNamed(String correo);
 
+    // READ - NAMED NATIVE QUERY
+    public Optional<Cliente> readByNumberNamedNative(String numero);
+
+    public Optional<Cliente> readByEmailNamedNative(String correo);
+
     // UPDATE
     public void update(Cliente cliente);
 

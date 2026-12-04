@@ -85,4 +85,22 @@ public class PagoRepositoryImpl implements PagoRepository {
         List<Pago> resultados = query.getResultList();
         return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
     }
+
+    @Override
+    public Optional<Pago> readByNumberNamedNative(String numero) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery(
+                "Pago.buscarPorNumeroNamedNative", Pago.class);
+        query.setParameter("numero", numero);
+        List<Pago> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public Optional<Pago> readByPaymentMethodNamedNative(String metodoPago) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery(
+                "Pago.buscarPorMetodoNamedNative", Pago.class);
+        query.setParameter("metodoPago", metodoPago);
+        List<Pago> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
 }

@@ -48,6 +48,14 @@ public class ClienteService {
         return this.clienteReporitory.readByEmailNamed(correo);
     }
 
+    public Optional<Cliente> buscarPorNumeroNamedNative(String numero) {
+        return this.clienteReporitory.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Cliente> buscarPorCorreoNamedNative(String correo) {
+        return this.clienteReporitory.readByEmailNamedNative(correo);
+    }
+
     public void actualizar(Cliente cliente) {
         this.clienteReporitory.update(cliente);
     }

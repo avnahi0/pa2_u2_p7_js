@@ -86,4 +86,22 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
     }
 
+    @Override
+    public Optional<Envio> readByNumberNamedNative(String numero) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery(
+                "Envio.buscarPorNumeroNamedNative", Envio.class);
+        query.setParameter("numero", numero);
+        List<Envio> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public Optional<Envio> readByStatusNamedNative(String estado) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery(
+                "Envio.buscarPorEstadoNamedNative", Envio.class);
+        query.setParameter("estado", estado);
+        List<Envio> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
 }

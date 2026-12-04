@@ -32,6 +32,11 @@ public interface EnvioRepository {
 
     public Optional<Envio> readByStatusNamed(String estado);
 
+    // READ - NAMED NATIVE QUERY
+    public Optional<Envio> readByNumberNamedNative(String numero);
+
+    public Optional<Envio> readByStatusNamedNative(String estado);
+
     // UPDATE
     public void update(Envio envio);
 

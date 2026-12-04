@@ -299,6 +299,54 @@ public class Main implements QuarkusApplication {
                 valor -> System.out.println("Producto por nombre con Named Query: " + valor),
                 () -> System.out.println("Producto no encontrado por nombre con Named Query"));
 
+        // ================ PEDIDO - NAMED NATIVE QUERY =================
+        this.pedidoService.buscarPorNumeroNamedNative("PED-0001").ifPresentOrElse(
+                valor -> System.out.println("Pedido por número con Named Native Query: " + valor),
+                () -> System.out.println("Pedido no encontrado por número con Named Native Query"));
+        this.pedidoService.buscarPorProductoNamedNative("Laptop").ifPresentOrElse(
+                valor -> System.out.println("Pedido por producto con Named Native Query: " + valor),
+                () -> System.out.println("Pedido no encontrado por producto con Named Native Query"));
+
+        // ================ CLIENTE - NAMED NATIVE QUERY =================
+        this.clienteService.buscarPorNumeroNamedNative("CLI-0001").ifPresentOrElse(
+                valor -> System.out.println("Cliente por número con Named Native Query: " + valor),
+                () -> System.out.println("Cliente no encontrado por número con Named Native Query"));
+        this.clienteService.buscarPorCorreoNamedNative("avn.ahi@gmail.com").ifPresentOrElse(
+                valor -> System.out.println("Cliente por correo con Named Native Query: " + valor),
+                () -> System.out.println("Cliente no encontrado por correo con Named Native Query"));
+
+        // ================ DETALLE PEDIDO - NAMED NATIVE QUERY =================
+        this.detallePedidoService.buscarPorNumeroNamedNative("DET-0001").ifPresentOrElse(
+                valor -> System.out.println("DetallePedido por número con Named Native Query: " + valor),
+                () -> System.out.println("DetallePedido no encontrado por número con Named Native Query"));
+        this.detallePedidoService.buscarPorProductoNamedNative("Laptop").ifPresentOrElse(
+                valor -> System.out.println("DetallePedido por producto con Named Native Query: " + valor),
+                () -> System.out.println("DetallePedido no encontrado por producto con Named Native Query"));
+
+        // ================ ENVIO - NAMED NATIVE QUERY =================
+        this.envioService.buscarPorNumeroNamedNative("ENV-0001").ifPresentOrElse(
+                valor -> System.out.println("Envio por número con Named Native Query: " + valor),
+                () -> System.out.println("Envio no encontrado por número con Named Native Query"));
+        this.envioService.buscarPorEstadoNamedNative("EN PROCESO").ifPresentOrElse(
+                valor -> System.out.println("Envio por estado con Named Native Query: " + valor),
+                () -> System.out.println("Envio no encontrado por estado con Named Native Query"));
+
+        // ================ PAGO - NAMED NATIVE QUERY =================
+        this.pagoService.buscarPorNumeroNamedNative("PAG-0001").ifPresentOrElse(
+                valor -> System.out.println("Pago por número con Named Native Query: " + valor),
+                () -> System.out.println("Pago no encontrado por número con Named Native Query"));
+        this.pagoService.buscarPorMetodoPagoNamedNative("EFECTIVO").ifPresentOrElse(
+                valor -> System.out.println("Pago por método con Named Native Query: " + valor),
+                () -> System.out.println("Pago no encontrado por método con Named Native Query"));
+
+        // ================ PRODUCTO - NAMED NATIVE QUERY =================
+        this.productoService.buscarPorNumeroNamedNative("PROD-0001").ifPresentOrElse(
+                valor -> System.out.println("Producto por número con Named Native Query: " + valor),
+                () -> System.out.println("Producto no encontrado por número con Named Native Query"));
+        this.productoService.buscarPorNombreNamedNative("Laptop").ifPresentOrElse(
+                valor -> System.out.println("Producto por nombre con Named Native Query: " + valor),
+                () -> System.out.println("Producto no encontrado por nombre con Named Native Query"));
+
         return 0;
 
     }
