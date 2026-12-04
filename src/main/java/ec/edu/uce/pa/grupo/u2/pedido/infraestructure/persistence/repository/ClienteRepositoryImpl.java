@@ -30,7 +30,9 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
     @Override
     public void delete(Integer id) {
         Cliente cliente = this.read(id);
-        this.entityManager.remove(cliente);
+        if (cliente != null) {
+            this.entityManager.remove(cliente);
+        }
     }
 
 }

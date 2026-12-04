@@ -58,7 +58,7 @@ public class Main implements QuarkusApplication {
         this.pedidoService.guardar(pedido);
 
         // READ (BUSCAR)
-        Pedido pedido1 = this.pedidoService.bucarPorId(1);
+        Pedido pedido1 = this.pedidoService.bucarPorId(pedido.getId());
         System.out.println("Pedido encontrado: " + pedido1 + "\n");
 
         // UPDATE (ACTUALIZAR)
@@ -67,11 +67,13 @@ public class Main implements QuarkusApplication {
             this.pedidoService.actualizar(pedido1);
         }
 
-        Pedido pedido2 = this.pedidoService.bucarPorId(1);
+        Pedido pedido2 = this.pedidoService.bucarPorId(pedido.getId());
         System.out.println("Pedido actualizado: " + pedido2 + "\n");
 
         // DELETE (ELIMINAR)
-        this.pedidoService.eliminar(5);
+        this.pedidoService.eliminar(pedido.getId());
+        System.out.println("Pedido eliminado (id=" + pedido.getId() + "): "
+                + this.pedidoService.bucarPorId(pedido.getId()) + "\n");
 
 
         // CLIENTE
@@ -83,7 +85,7 @@ public class Main implements QuarkusApplication {
         this.clienteService.guardar(cliente);
 
         // READ (BUSCAR)
-        Cliente cliente1 = this.clienteService.buscarPorId(1);
+        Cliente cliente1 = this.clienteService.buscarPorId(cliente.getId());
         System.out.println("Cliente encontrado: " + cliente1 + "\n");
 
         // UPDATE (ACTUALIZAR)
@@ -92,11 +94,13 @@ public class Main implements QuarkusApplication {
             this.clienteService.actualizar(cliente1);
         }
 
-        Cliente cliente2 = this.clienteService.buscarPorId(1);
+        Cliente cliente2 = this.clienteService.buscarPorId(cliente.getId());
         System.out.println("Cliente actualizado: " + cliente2 + "\n");
 
         // DELETE (ELIMINAR)
-        this.clienteService.eliminar(5);
+        this.clienteService.eliminar(cliente.getId());
+        System.out.println("Cliente eliminado (id=" + cliente.getId() + "): "
+                + this.clienteService.buscarPorId(cliente.getId()) + "\n");
 
 
         // DETALLE PEDIDO
@@ -108,7 +112,7 @@ public class Main implements QuarkusApplication {
         this.detallePedidoService.guardar(detallePedido);
 
         // READ (BUSCAR)
-        DetallePedido detallePedido1 = this.detallePedidoService.buscarPorId(1);
+        DetallePedido detallePedido1 = this.detallePedidoService.buscarPorId(detallePedido.getId());
         System.out.println("Detalle pedido encontrado: " + detallePedido1 + "\n");
 
         // UPDATE (ACTUALIZAR)
@@ -117,11 +121,13 @@ public class Main implements QuarkusApplication {
             this.detallePedidoService.actualizar(detallePedido1);
         }
 
-        DetallePedido detallePedido2 = this.detallePedidoService.buscarPorId(1);
+        DetallePedido detallePedido2 = this.detallePedidoService.buscarPorId(detallePedido.getId());
         System.out.println("Detalle pedido actualizado: " + detallePedido2 + "\n");
 
         // DELETE (ELIMINAR)
-        this.detallePedidoService.eliminar(3);
+        this.detallePedidoService.eliminar(detallePedido.getId());
+        System.out.println("Detalle pedido eliminado (id=" + detallePedido.getId() + "): "
+                + this.detallePedidoService.buscarPorId(detallePedido.getId()) + "\n");
 
 
         // ENVIO
@@ -134,7 +140,7 @@ public class Main implements QuarkusApplication {
         this.envioService.guardar(envio);
 
         // READ (BUSCAR)
-        Envio envio1 = this.envioService.buscarPorId(1);
+        Envio envio1 = this.envioService.buscarPorId(envio.getId());
         System.out.println("Envio encontrado: " + envio1 + "\n");
 
         // UPDATE (ACTUALIZAR)
@@ -143,11 +149,13 @@ public class Main implements QuarkusApplication {
             this.envioService.actualizar(envio1);
         }
 
-        Envio envio2 = this.envioService.buscarPorId(1);
+        Envio envio2 = this.envioService.buscarPorId(envio.getId());
         System.out.println("Envio actualizado: " + envio2 + "\n");
 
         // DELETE (ELIMINAR)
-        this.envioService.eliminar(4);
+        this.envioService.eliminar(envio.getId());
+        System.out.println("Envio eliminado (id=" + envio.getId() + "): "
+                + this.envioService.buscarPorId(envio.getId()) + "\n");
 
 
         // PAGO
@@ -158,7 +166,7 @@ public class Main implements QuarkusApplication {
         this.pagoService.guardar(pago);
 
         // READ (BUSCAR)
-        Pago pago1 = this.pagoService.buscarPorId(1);
+        Pago pago1 = this.pagoService.buscarPorId(pago.getId());
         System.out.println("Pago encontrado: " + pago1 + "\n");
 
         // UPDATE (ACTUALIZAR)
@@ -167,11 +175,13 @@ public class Main implements QuarkusApplication {
             this.pagoService.actualizar(pago1);
         }
 
-        Pago pago2 = this.pagoService.buscarPorId(1);
+        Pago pago2 = this.pagoService.buscarPorId(pago.getId());
         System.out.println("Pago actualizado: " + pago2 + "\n");
 
         // DELETE (ELIMINAR)
-        this.pagoService.eliminar(4);
+        this.pagoService.eliminar(pago.getId());
+        System.out.println("Pago eliminado (id=" + pago.getId() + "): "
+                + this.pagoService.buscarPorId(pago.getId()) + "\n");
 
 
         // PRODUCTO
@@ -183,7 +193,7 @@ public class Main implements QuarkusApplication {
         this.productoService.guardar(producto);
 
         // READ (BUSCAR)
-        Producto producto1 = this.productoService.buscarPorId(1);
+        Producto producto1 = this.productoService.buscarPorId(producto.getId());
         System.out.println("Producto encontrado: " + producto1 + "\n");
 
         // UPDATE (ACTUALIZAR)
@@ -192,11 +202,13 @@ public class Main implements QuarkusApplication {
             this.productoService.actualizar(producto1);
         }
 
-        Producto producto2 = this.productoService.buscarPorId(1);
+        Producto producto2 = this.productoService.buscarPorId(producto.getId());
         System.out.println("Producto actualizado: " + producto2 + "\n");
 
         // DELETE (ELIMINAR)
-        this.productoService.eliminar(4);
+        this.productoService.eliminar(producto.getId());
+        System.out.println("Producto eliminado (id=" + producto.getId() + "): "
+                + this.productoService.buscarPorId(producto.getId()) + "\n");
 
         return 0;
     }

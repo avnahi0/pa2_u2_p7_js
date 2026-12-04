@@ -30,6 +30,8 @@ public class PagoRepositoryImpl implements PagoRepository {
     @Override
     public void delete(Integer id) {
         Pago pago = this.read(id);
-        this.entityManager.remove(pago);
+        if (pago != null) {
+            this.entityManager.remove(pago);
+        }
     }
 }

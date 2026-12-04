@@ -30,7 +30,9 @@ public class EnvioRepositoryImpl implements EnvioRepository {
     @Override
     public void delete(Integer id) {
         Envio envio = this.read(id);
-        this.entityManager.remove(envio);
+        if (envio != null) {
+            this.entityManager.remove(envio);
+        }
     }
 
 }

@@ -30,7 +30,9 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     @Override
     public void delete(Integer id) {
         Pedido pedido = this.read(id);
-        this.entityManager.remove(pedido);
+        if (pedido != null) {
+            this.entityManager.remove(pedido);
+        }
     }
 
 }

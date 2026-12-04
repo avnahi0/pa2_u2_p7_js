@@ -30,7 +30,9 @@ public class ProductoRepositoryImpl implements ProductoRepository {
     @Override
     public void delete(Integer id) {
         Producto producto = this.read(id);
-        this.entityManager.remove(producto);
+        if (producto != null) {
+            this.entityManager.remove(producto);
+        }
     }
 
 }
