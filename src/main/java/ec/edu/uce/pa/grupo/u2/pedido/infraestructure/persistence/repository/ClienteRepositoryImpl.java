@@ -60,7 +60,8 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
         Query query = this.entityManager.createNativeQuery(
                 "SELECT * FROM clientes c WHERE c.clie_numero = :numero", Cliente.class);
         query.setParameter("numero", numero);
-        return Optional.ofNullable((Cliente) query.getSingleResultOrNull());
+        List<?> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of((Cliente) resultados.get(0));
     }
 
     @Override

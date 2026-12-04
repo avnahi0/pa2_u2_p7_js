@@ -60,7 +60,8 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         Query query = this.entityManager.createNativeQuery(
                 "SELECT * FROM envios e WHERE e.envio_numero = :numero", Envio.class);
         query.setParameter("numero", numero);
-        return Optional.ofNullable((Envio) query.getSingleResultOrNull());
+        List<?> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of((Envio) resultados.get(0));
     }
 
     @Override

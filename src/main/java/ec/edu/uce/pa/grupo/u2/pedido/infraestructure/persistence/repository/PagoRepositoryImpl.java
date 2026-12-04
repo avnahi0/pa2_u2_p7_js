@@ -60,7 +60,8 @@ public class PagoRepositoryImpl implements PagoRepository {
         Query query = this.entityManager.createNativeQuery(
                 "SELECT * FROM pagos p WHERE p.pago_numero = :numero", Pago.class);
         query.setParameter("numero", numero);
-        return Optional.ofNullable((Pago) query.getSingleResultOrNull());
+        List<?> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of((Pago) resultados.get(0));
     }
 
     @Override

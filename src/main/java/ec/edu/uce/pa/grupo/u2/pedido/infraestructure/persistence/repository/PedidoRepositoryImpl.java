@@ -35,8 +35,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
                 "SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", Pedido.class);
 
         myQuery.setParameter("numero", numero);
-        Pedido pedido = (Pedido) myQuery.getSingleResultOrNull();
-        return Optional.ofNullable(pedido);
+        List<?> resultados = myQuery.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of((Pedido) resultados.get(0));
     }
 
     @Override

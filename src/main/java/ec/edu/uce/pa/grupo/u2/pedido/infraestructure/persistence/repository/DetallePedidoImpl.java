@@ -60,7 +60,8 @@ public class DetallePedidoImpl implements DetallePedidoRepository {
         Query query = this.entityManager.createNativeQuery(
                 "SELECT * FROM detallePedidos d WHERE d.dtpd_numero = :numero", DetallePedido.class);
         query.setParameter("numero", numero);
-        return Optional.ofNullable((DetallePedido) query.getSingleResultOrNull());
+        List<?> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of((DetallePedido) resultados.get(0));
     }
 
     @Override

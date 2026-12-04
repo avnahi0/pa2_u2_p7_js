@@ -60,7 +60,8 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         Query query = this.entityManager.createNativeQuery(
                 "SELECT * FROM productos p WHERE p.prod_numero = :numero", Producto.class);
         query.setParameter("numero", numero);
-        return Optional.ofNullable((Producto) query.getSingleResultOrNull());
+        List<?> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of((Producto) resultados.get(0));
     }
 
     @Override
