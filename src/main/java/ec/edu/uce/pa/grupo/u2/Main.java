@@ -1,19 +1,16 @@
 package ec.edu.uce.pa.grupo.u2;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.application.ClienteService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.DetallePedidoService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.EnvioService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.PagoService;
-import ec.edu.uce.pa.grupo.u2.pedido.application.PedidoService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.ProductoService;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Envio;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pago;
-import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Producto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -22,9 +19,6 @@ import jakarta.inject.Inject;
 
 @QuarkusMain
 public class Main implements QuarkusApplication {
-
-    @Inject
-    private PedidoService pedidoService;
 
     @Inject
     private ClienteService clienteService;
@@ -49,42 +43,6 @@ public class Main implements QuarkusApplication {
     public int run(String... args) throws Exception {
 
         System.out.println("\nHello, Quarkus!\n");
-
-        // PEDIDO
-        // CREATE (INSERT)
-        Pedido pedido = new Pedido();
-        pedido.setNumero("PED-0001");
-        pedido.setProducto("Producto de prueba2");
-        pedido.setPrecio(100.00);
-        pedido.setFecha(LocalDateTime.now());
-        this.pedidoService.guardar(pedido);
-
-        // READ (BUSCAR POR ID)
-        Optional<Pedido> pedido1 = this.pedidoService.buscarPorId(pedido.getId());
-        System.out.println("Pedido encontrado: " + pedido1.orElse(null) + "\n");
-
-        // READ BY NUMBER
-        Optional<Pedido> pedidoPorNumero = this.pedidoService.buscarPorNumero("PED-0001");
-        System.out.println("Pedido encontrado por número: " + pedidoPorNumero.orElse(null) + "\n");
-
-        // READ ALL
-        System.out.println("Lista de pedidos: " + this.pedidoService.listarTodos() + "\n");
-
-        // UPDATE (ACTUALIZAR)
-        if (pedido1.isPresent()) {
-            Pedido pedidoActualizar = pedido1.get();
-            pedidoActualizar.setPrecio(200.00);
-            this.pedidoService.actualizar(pedidoActualizar);
-        }
-
-        Optional<Pedido> pedido2 = this.pedidoService.buscarPorId(pedido.getId());
-        System.out.println("Pedido actualizado: " + pedido2.orElse(null) + "\n");
-
-        // DELETE (ELIMINAR)
-        this.pedidoService.eliminar(pedido.getId());
-        System.out.println("Pedido eliminado (id=" + pedido.getId() + "): "
-                + this.pedidoService.buscarPorId(pedido.getId()).orElse(null) + "\n");
-
 
         // CLIENTE
         // CREATE (INSERT)
