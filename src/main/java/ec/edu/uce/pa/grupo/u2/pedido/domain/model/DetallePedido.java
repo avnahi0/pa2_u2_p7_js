@@ -27,6 +27,9 @@ public class DetallePedido {
     @Column(name = "dtpd_cantidad")
     private Integer cantidad;
 
+    @Column(name = "dtpd_numero")
+    private String numero;
+
     // GETTERS AND SETTERS
     public Integer getId() {
         return id;
@@ -60,10 +63,18 @@ public class DetallePedido {
         this.cantidad = cantidad;
     }
 
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
+
     @Override
     public String toString() {
         return "DetallePedido [id=" + id + ", producto=" + producto + ", precio=" + precio + ", cantidad=" + cantidad
-                + "]";
+                + ", numero=" + numero + "]";
     }
 
 }

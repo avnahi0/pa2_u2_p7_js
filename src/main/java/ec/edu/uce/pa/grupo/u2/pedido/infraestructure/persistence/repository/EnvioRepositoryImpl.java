@@ -1,25 +1,46 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Envio;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
-@ApplicationScoped 
+@ApplicationScoped
 public class EnvioRepositoryImpl implements EnvioRepository {
 
     @Inject
     private EntityManager entityManager;
 
     @Override
-    public void cread(Envio envio) {
+    public void create(Envio envio) {
         this.entityManager.persist(envio);
     }
 
     @Override
-    public Envio read(Integer id) {
-        return this.entityManager.find(Envio.class, id);
+    public Optional<Envio> read(Integer id) {
+        Envio envio = this.entityManager.find(Envio.class, id);
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public Optional<Envio> readByNumber(String numero) {
+        TypedQuery<Envio> query = this.entityManager
+                .createQuery("SELECT e FROM Envio e WHERE e.numero = :numero", Envio.class);
+        query.setParameter("numero", numero);
+        List<Envio> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Envio> readAll() {
+        TypedQuery<Envio> query = this.entityManager
+                .createQuery("SELECT e FROM Envio e", Envio.class);
+        return query.getResultList();
     }
 
     @Override
@@ -29,10 +50,7 @@ public class EnvioRepositoryImpl implements EnvioRepository {
 
     @Override
     public void delete(Integer id) {
-        Envio envio = this.read(id);
-        if (envio != null) {
-            this.entityManager.remove(envio);
-        }
+        this.read(id).ifPresent(this.entityManager::remove);
     }
 
 }

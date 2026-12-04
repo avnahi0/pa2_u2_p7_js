@@ -1,21 +1,28 @@
 package ec.edu.uce.pa.grupo.u2.pedido.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Envio;
 import jakarta.enterprise.context.ApplicationScoped;
 
-@ApplicationScoped 
+@ApplicationScoped
 public interface EnvioRepository {
 
-    // CREATED
-    public void cread(Envio envio);
+    // Create
+    public void create(Envio envio);
 
-    // READ POR ID
-    public Envio read(Integer id);
+    // Read por id
+    public Optional<Envio> read(Integer id);
 
-    // UPDATE
+    public Optional<Envio> readByNumber(String numero);
+
+    public List<Envio> readAll();
+
+    // Update
     public void update(Envio envio);
 
-    // DELETE
+    // Delete
     public void delete(Integer id);
 
 }

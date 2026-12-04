@@ -30,6 +30,9 @@ public class Envio {
     @Column(name = "envio_estado")
     private String estado;
 
+    @Column(name = "envio_numero")
+    private String numero;
+
     // GETTERS AND SETTERS
     public Integer getId() {
         return id;
@@ -71,10 +74,18 @@ public class Envio {
         this.estado = estado;
     }
 
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
+
     @Override
     public String toString() {
         return "Envio [id=" + id + ", direccion=" + direccion + ", ciudad=" + ciudad + ", pais=" + pais + ", estado="
-                + estado + "]";
+                + estado + ", numero=" + numero + "]";
     }
 
     

@@ -27,6 +27,9 @@ public class Producto {
     @Column(name = "proddescripcion")
     private String descripcion;
 
+    @Column(name = "prod_numero")
+    private String numero;
+
     //GETTERS AND SETTERS
     public Integer getId() {
         return id;
@@ -60,10 +63,18 @@ public class Producto {
         this.descripcion = descripcion;
     }
 
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
+
     @Override
     public String toString() {
         return "Producto [id=" + id + ", nombre=" + nombre + ", precio=" + precio + ", descripcion=" + descripcion
-                + "]";
+                + ", numero=" + numero + "]";
     }
 
     

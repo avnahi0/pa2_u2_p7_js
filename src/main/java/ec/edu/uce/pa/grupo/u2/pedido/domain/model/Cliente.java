@@ -28,6 +28,9 @@ public class Cliente {
     @Column(name = "clie_telefono")
     private String telefono;
 
+    @Column(name = "clie_numero")
+    private String numero;
+
     // GETTERS AND SETTERS
     public Integer getId() {
         return id;
@@ -61,9 +64,18 @@ public class Cliente {
         this.telefono = telefono;
     }
 
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
+    }
+
     @Override
     public String toString() {
-        return "Cliente [id=" + id + ", nombre=" + nombre + ", correo=" + correo + ", telefono=" + telefono + "]";
+        return "Cliente [id=" + id + ", nombre=" + nombre + ", correo=" + correo + ", telefono=" + telefono
+                + ", numero=" + numero + "]";
     }
 
     

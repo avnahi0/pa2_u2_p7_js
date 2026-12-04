@@ -1,20 +1,27 @@
 package ec.edu.uce.pa.grupo.u2.pedido.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
 import jakarta.enterprise.context.ApplicationScoped;
 
-@ApplicationScoped 
+@ApplicationScoped
 public interface DetallePedidoRepository {
 
-    //CREATED
+    // Create
     public void create(DetallePedido detallePedido);
 
-    //READ POR ID
-    public DetallePedido read(Integer id);
+    // Read por id
+    public Optional<DetallePedido> read(Integer id);
 
-    //UPDATE
+    public Optional<DetallePedido> readByNumber(String numero);
+
+    public List<DetallePedido> readAll();
+
+    // Update
     public void update(DetallePedido detallePedido);
 
-    //DELETE
+    // Delete
     public void delete(Integer id);
 }
