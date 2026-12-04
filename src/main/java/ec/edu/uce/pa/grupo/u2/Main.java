@@ -1,6 +1,7 @@
 package ec.edu.uce.pa.grupo.u2;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.application.PedidoService;
@@ -68,6 +69,36 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pedido no encontrado por producto (Named Native Query)");
         }
+
+        // READ CRITERIA POR NÚMERO
+        Optional<Pedido> pedidoCriteria = this.pedidoService.buscarPorNumeroCriteria("NUM001");
+        pedidoCriteria.ifPresentOrElse(
+                valor -> System.out.println("Pedido encontrado por número (Criteria): " + valor),
+                () -> System.out.println("Pedido no encontrado por número (Criteria)"));
+
+        // CRITERIA CON TODOS LOS FILTROS
+        List<Pedido> pedidosConFiltros = this.pedidoService
+                .buscarTodosCriteria("NUM001", "Producto", 100.0);
+        pedidosConFiltros.forEach(
+                valor -> System.out.println("Pedido encontrado con todos los filtros: " + valor));
+
+        // CRITERIA CON UN FILTRO
+        List<Pedido> pedidosPorNumero = this.pedidoService
+                .buscarTodosCriteria("NUM001", null, null);
+        pedidosPorNumero.forEach(
+                valor -> System.out.println("Pedido encontrado solo por número: " + valor));
+
+        // CRITERIA CON DOS FILTROS
+        List<Pedido> pedidosPorNumeroYProducto = this.pedidoService
+                .buscarTodosCriteria("NUM001", "Producto", null);
+        pedidosPorNumeroYProducto.forEach(
+                valor -> System.out.println("Pedido encontrado por número y producto: " + valor));
+
+        // CRITERIA SIN FILTROS
+        List<Pedido> todosLosPedidos = this.pedidoService
+                .buscarTodosCriteria(null, null, null);
+        todosLosPedidos.forEach(
+                valor -> System.out.println("Pedido encontrado sin filtros: " + valor));
 
         return 0;
 

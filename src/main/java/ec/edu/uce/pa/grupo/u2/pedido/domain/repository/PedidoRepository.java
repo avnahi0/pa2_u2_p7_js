@@ -38,6 +38,11 @@ public interface PedidoRepository {
     //READ FOR PRODUCT
     public Optional<Pedido> readByProductNamedNative(String producto);
 
+    // READ - CRITERIA API
+    public Optional<Pedido> readByNumberCriteria(String numero);
+
+    public List<Pedido> readAllCriteria(String numero, String producto, Double precioMinimo);
+
     //UPDATE
     public void update(Pedido pedido);
 

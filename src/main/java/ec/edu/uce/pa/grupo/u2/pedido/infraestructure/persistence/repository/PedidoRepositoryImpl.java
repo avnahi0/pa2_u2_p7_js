@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
@@ -110,6 +115,45 @@ public class PedidoRepositoryImpl implements PedidoRepository {
             pedido = miQuery.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByNumberCriteria(String numero) {
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pedido> criteria = builder.createQuery(Pedido.class);
+        Root<Pedido> pedido = criteria.from(Pedido.class);
+
+        criteria.select(pedido)
+                .where(builder.equal(pedido.get("numero"), numero));
+
+        List<Pedido> resultados = this.entityManager.createQuery(criteria).getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Pedido> readAllCriteria(String numero, String producto, Double precioMinimo) {
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pedido> criteria = builder.createQuery(Pedido.class);
+        Root<Pedido> pedido = criteria.from(Pedido.class);
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if (numero != null && !numero.isBlank()) {
+            condiciones.add(builder.equal(pedido.get("numero"), numero));
+        }
+        if (producto != null && !producto.isBlank()) {
+            condiciones.add(builder.like(builder.lower(pedido.get("producto")),
+                    "%" + producto.toLowerCase() + "%"));
+        }
+        if (precioMinimo != null) {
+            condiciones.add(builder.greaterThanOrEqualTo(pedido.get("precio"), precioMinimo));
+        }
+
+        criteria.select(pedido);
+        if (!condiciones.isEmpty()) {
+            criteria.where(builder.and(condiciones.toArray(new Predicate[0])));
+        }
+
+        return this.entityManager.createQuery(criteria).getResultList();
     }
 
     @Override
