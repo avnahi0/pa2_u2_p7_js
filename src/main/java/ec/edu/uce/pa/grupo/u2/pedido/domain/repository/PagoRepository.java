@@ -1,16 +1,31 @@
 package ec.edu.uce.pa.grupo.u2.pedido.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pago;
 import jakarta.enterprise.context.ApplicationScoped;
 
-@ApplicationScoped 
+@ApplicationScoped
 public interface PagoRepository {
 
     // CREATED
     public void create(Pago pago);
 
     // READ POR ID
-    public Pago read(Integer id);
+    public Optional<Pago> read(Integer id);
+
+    // READ POR NUMERO (JPQL)
+    public Optional<Pago> readByNumber(String numero);
+
+    // READ ALL (JPQL)
+    public List<Pago> readAll();
+
+    // READ POR NUMERO (NATIVE QUERY)
+    public Optional<Pago> readByNumberNative(String numero);
+
+    // READ ALL (NATIVE QUERY)
+    public List<Pago> readAllNative();
 
     // UPDATE
     public void update(Pago pago);

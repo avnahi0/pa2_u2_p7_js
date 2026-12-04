@@ -1,10 +1,15 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.ClienteReporitory;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteReporitory {
@@ -18,8 +23,9 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
     }
 
     @Override
-    public Cliente read(Integer id) {
-        return this.entityManager.find(Cliente.class, id);
+    public Optional<Cliente> read(Integer id) {
+        Cliente cliente = this.entityManager.find(Cliente.class, id);
+        return Optional.ofNullable(cliente);
     }
 
     @Override
@@ -29,8 +35,38 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
 
     @Override
     public void delete(Integer id) {
-        Cliente cliente = this.read(id);
-        this.entityManager.remove(cliente);
+        Optional<Cliente> cliente = this.read(id);
+        cliente.ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public Optional<Cliente> readByNumber(String numero) {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c WHERE c.numero = :numeroVariable", Cliente.class);
+        query.setParameter("numeroVariable", numero);
+        List<Cliente> resultados = query.getResultList();
+        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Cliente> readByNumberNative(String numero) {
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes c WHERE c.clie_numero = :numero", Cliente.class);
+        query.setParameter("numero", numero);
+        return Optional.ofNullable((Cliente) query.getSingleResultOrNull());
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM clientes", Cliente.class);
+        return query.getResultList();
     }
 
 }
