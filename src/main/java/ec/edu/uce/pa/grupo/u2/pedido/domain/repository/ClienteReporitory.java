@@ -6,23 +6,24 @@ import java.util.Optional;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
 import jakarta.enterprise.context.ApplicationScoped;
 
-@ApplicationScoped
+@ApplicationScoped 
 public interface ClienteReporitory {
 
-    // Create
+    // CREATED
     public void create(Cliente cliente);
 
-    // Read por id
+    // READ POR ID
     public Optional<Cliente> read(Integer id);
+    
 
-    public Optional<Cliente> readByNumber(String numero);
-
-    public List<Cliente> readAll();
-
-    // Update
+    // UPDATE
     public void update(Cliente cliente);
 
-    // Delete
+    // DELETE
     public void delete(Integer id);
+
+    Optional<Cliente> readByNumber(String numero);
+
+    List<Cliente> readAll();
 
 }

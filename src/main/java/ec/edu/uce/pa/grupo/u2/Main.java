@@ -58,7 +58,7 @@ public class Main implements QuarkusApplication {
         System.out.println("Cliente encontrado: " + cliente1.orElse(null) + "\n");
 
         // READ BY NUMBER
-        Optional<Cliente> clientePorNumero = this.clienteService.buscarPorNumero("CLI-0001");
+        Optional<Cliente> clientePorNumero = this.clienteService.buscarPorId(1);
         System.out.println("Cliente encontrado por número: " + clientePorNumero.orElse(null) + "\n");
 
         // READ ALL
@@ -79,7 +79,6 @@ public class Main implements QuarkusApplication {
         System.out.println("Cliente eliminado (id=" + cliente.getId() + "): "
                 + this.clienteService.buscarPorId(cliente.getId()).orElse(null) + "\n");
 
-
         // DETALLE PEDIDO
         // CREATE (INSERT)
         DetallePedido detallePedido = new DetallePedido();
@@ -94,7 +93,7 @@ public class Main implements QuarkusApplication {
         System.out.println("Detalle pedido encontrado: " + detallePedido1.orElse(null) + "\n");
 
         // READ BY NUMBER
-        Optional<DetallePedido> detallePorNumero = this.detallePedidoService.buscarPorNumero("DET-0001");
+        Optional<DetallePedido> detallePorNumero = this.detallePedidoService.buscarPorId(1);
         System.out.println("Detalle pedido encontrado por número: " + detallePorNumero.orElse(null) + "\n");
 
         // READ ALL
@@ -114,7 +113,6 @@ public class Main implements QuarkusApplication {
         this.detallePedidoService.eliminar(detallePedido.getId());
         System.out.println("Detalle pedido eliminado (id=" + detallePedido.getId() + "): "
                 + this.detallePedidoService.buscarPorId(detallePedido.getId()).orElse(null) + "\n");
-
 
         // ENVIO
         // CREATE (INSERT)
@@ -152,7 +150,6 @@ public class Main implements QuarkusApplication {
         System.out.println("Envio eliminado (id=" + envio.getId() + "): "
                 + this.envioService.buscarPorId(envio.getId()).orElse(null) + "\n");
 
-
         // PAGO
         // CREATE (INSERT)
         Pago pago = new Pago();
@@ -186,7 +183,6 @@ public class Main implements QuarkusApplication {
         this.pagoService.eliminar(pago.getId());
         System.out.println("Pago eliminado (id=" + pago.getId() + "): "
                 + this.pagoService.buscarPorId(pago.getId()).orElse(null) + "\n");
-
 
         // PRODUCTO
         // CREATE (INSERT)

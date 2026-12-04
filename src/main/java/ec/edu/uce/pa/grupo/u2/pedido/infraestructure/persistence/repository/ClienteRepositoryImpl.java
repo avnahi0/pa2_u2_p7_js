@@ -30,16 +30,24 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
     @Override
     public Optional<Cliente> readByNumber(String numero) {
         TypedQuery<Cliente> query = this.entityManager
-                .createQuery("SELECT c FROM Cliente c WHERE c.numero = :numero", Cliente.class);
-        query.setParameter("numero", numero);
-        List<Cliente> resultados = query.getResultList();
-        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+                .createQuery("SELECT c FROM Cliente c WHERE c.numero = :numeroVariable", Cliente.class);
+
+        query.setParameter("numeroVariable", numero);
+
+        Cliente cliente = null;
+
+        if (!query.getResultList().isEmpty()) {
+            cliente = query.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(cliente);
     }
 
     @Override
     public List<Cliente> readAll() {
         TypedQuery<Cliente> query = this.entityManager
                 .createQuery("SELECT c FROM Cliente c", Cliente.class);
+
         return query.getResultList();
     }
 
@@ -50,7 +58,8 @@ public class ClienteRepositoryImpl implements ClienteReporitory {
 
     @Override
     public void delete(Integer id) {
-        this.read(id).ifPresent(this.entityManager::remove);
+        Optional<Cliente> cliente = this.read(id);
+        cliente.ifPresent(this.entityManager::remove);
     }
 
 }

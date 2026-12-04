@@ -1,6 +1,5 @@
 package ec.edu.uce.pa.grupo.u2.pedido.application;
 
-import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
@@ -13,7 +12,7 @@ import jakarta.transaction.Transactional;
 @Transactional
 public class ClienteService {
 
-    @Inject
+    @Inject 
     private ClienteReporitory clienteReporitory;
 
     public void guardar(Cliente cliente) {
@@ -24,20 +23,17 @@ public class ClienteService {
         return this.clienteReporitory.read(id);
     }
 
-    public Optional<Cliente> buscarPorNumero(String numero) {
-        return this.clienteReporitory.readByNumber(numero);
-    }
-
-    public List<Cliente> listarTodos() {
-        return this.clienteReporitory.readAll();
-    }
-
     public void actualizar(Cliente cliente) {
         this.clienteReporitory.update(cliente);
     }
 
     public void eliminar(Integer id) {
         this.clienteReporitory.delete(id);
+    }
+
+    public String listarTodos() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listarTodos'");
     }
 
 }

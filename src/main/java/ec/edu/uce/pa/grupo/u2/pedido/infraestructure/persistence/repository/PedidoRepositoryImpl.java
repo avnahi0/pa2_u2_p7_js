@@ -31,15 +31,23 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     public Optional<Pedido> readByNumber(String numero) {
         TypedQuery<Pedido> query = this.entityManager
                 .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numero", Pedido.class);
+
         query.setParameter("numero", numero);
-        List<Pedido> resultados = query.getResultList();
-        return resultados.isEmpty() ? Optional.empty() : Optional.of(resultados.get(0));
+
+        Pedido pedido = null;
+
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(pedido);
     }
 
     @Override
     public List<Pedido> readAll() {
         TypedQuery<Pedido> query = this.entityManager
                 .createQuery("SELECT p FROM Pedido p", Pedido.class);
+
         return query.getResultList();
     }
 
@@ -50,7 +58,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public void delete(Integer id) {
-        this.read(id).ifPresent(this.entityManager::remove);
+        Optional<Pedido> pedido = this.read(id);
+        pedido.ifPresent(this.entityManager::remove);
     }
 
 }
