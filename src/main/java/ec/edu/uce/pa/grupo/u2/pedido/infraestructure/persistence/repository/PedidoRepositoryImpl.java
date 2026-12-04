@@ -48,8 +48,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     }
 
     @Override
-    public List<Pedido> readAll(Integer id) {
-        return null;
+    public List<Pedido> readAll(Integer arg0) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readAll'");
     }
-
 }
